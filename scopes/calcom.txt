@@ -1,11 +1,15 @@
 # Program: Cal.com
-# Platform: HackerOne
+# Platform: Bugcrowd (NOT HackerOne — corrected 2026-11-30)
 # Bounty: $100 - $3,000 (estimated)
-# Notes: Open-source scheduling (Next.js/TypeScript), code on GitHub, small startup
+# Notes: Open-source scheduling (Next.js/TypeScript). Testing restricted to QA environment only.
+#        Production (app.cal.com) is EXPLICITLY OUT OF SCOPE.
+#        Cal.com moved its core codebase to a closed repository in April 2026.
 
 In Scope
-app.cal.com
-*.companyhub.com
+app.cal.qa
+api.cal.qa
 
 Out of Scope
-- cal.com (marketing site only, not the app)
+- app.cal.com (production — do NOT test)
+- cal.com (marketing site)
+- *.companyhub.com (unverified as Cal.com-related — do NOT test)

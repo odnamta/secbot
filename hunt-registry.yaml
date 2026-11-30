@@ -2,6 +2,7 @@
 # Created: 2026-03-22
 # Purpose: First real bounty hunt — 5 carefully selected targets
 # Strategy: low competition + web app depth + SecBot strengths
+# Last updated: 2026-11-30 (bounty scout)
 
 - name: kredivo
   platform: other
@@ -32,8 +33,22 @@
   enabled: true
 
 - name: calcom
-  platform: hackerone
+  platform: bugcrowd
   scope_file: scopes/calcom.txt
   profile: stealth
   schedule: weekly
   enabled: true
+
+- name: hostinger
+  platform: hackerone
+  scope_file: scopes/hostinger.txt
+  profile: stealth
+  schedule: weekly
+  enabled: true
+
+- name: aikido
+  platform: intigriti
+  scope_file: scopes/aikido.txt
+  profile: stealth
+  schedule: weekly
+  enabled: false
