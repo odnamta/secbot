@@ -1,0 +1,18 @@
+# Program: Aikido Security
+# Platform: Intigriti (invitation required)
+# Program URL: https://app.intigriti.com/programs/aikido/aikido/detail
+# Bounty: Estimated €50–€1,500 (main app); €150–€2,500 (Zen by Aikido / Runtime)
+# Notes: Belgian developer security SaaS (~100 employees). Wildcard *.aikido.dev in scope.
+#        IMPORTANT: Program requires invitation — register on Intigriti with @intigriti.me alias,
+#        then email help@aikido.dev with your Intigriti username to request access.
+#        IMPORTANT: Intigriti account must use @intigriti.me email address (not personal).
+#        Cross-tenant escalation explicitly in scope; privilege escalation within same tenant is out of scope.
+#        Verify identity on Intigriti before first submission (required as of 2026-10-15).
+
+In Scope
+*.aikido.dev
+
+Out of Scope
+- Privilege escalation within your own tenant (same tenant)
+- Self-XSS
+- Rate limiting on non-sensitive endpoints

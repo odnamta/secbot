@@ -1,0 +1,24 @@
+# Program: Hostinger
+# Platform: HackerOne
+# Program URL: https://hackerone.com/hostinger
+# Bounty: Low $100–$200 / Medium $200–$1,000 / High $1,000–$5,000 / Critical $4,000–$25,000
+# Notes: Web hosting SaaS (~2,000 employees, Lithuania). Broad hPanel + builder + billing surface.
+#        IMPORTANT: Vulnerabilities in the cPanel platform itself are NOT eligible — only Hostinger's own code.
+#        IMPORTANT: Verify scanner policy on live HackerOne page before active scans; not explicitly stated.
+#        Scope last updated: 2026-09-18 (expanded from 11 to 12 in-scope assets).
+
+In Scope
+hpanel.hostinger.com
+builder.hostinger.com
+cpanel.hostinger.com
+payments.hostinger.com
+agents.hostinger.com
+www.hostinger.com
+mail.hostinger.com
+ecommerce.hostinger.com
+reach.hostinger.com
+
+Out of Scope
+- Any cPanel platform vulnerability (only Hostinger code eligible)
+- Any domain not explicitly listed above
+- Hostinger WordPress Plugin vulnerabilities (plugin.hostinger.com ecosystem)
