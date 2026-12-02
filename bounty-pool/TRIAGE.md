@@ -38,15 +38,15 @@ Five scan files had not been covered in prior triage sessions: **kredivo** (blog
 
 ### Kredivo — `scan-results/kredivo/secbot-2026-03-22T12-37-39-601Z.json`
 
-**Target: `blog.kredivo.com`** — the marketing blog, not the main Kredivo financial app.
+**Target: `blog.kredivo.com`** — Note: `blog.kredivo.com` IS explicitly listed in `scopes/kredivo.txt` as in-scope. Findings dismissed on their individual merits below, not on scope.
 
 | Finding | Verdict | Reason |
 |---------|---------|--------|
-| Exposed WordPress Login (/wp-login.php) without protection | **Informational/FP** | Blog subdomain, not the main app. Bug bounty programs (RedStorm/Kredivo) typically exclude marketing blogs. WordPress login exposure is auto-rejected as informational; not exploitable without credentials. |
-| Missing Content-Security-Policy | **FP** | Marketing blog. Auto-rejected by triagers per established pattern. |
-| `_hcc` cookie missing HttpOnly/Secure | **FP** | `_hcc` is HubSpot's analytics cookie (HubSpot Click Count). Third-party analytics cookie — classic FP pattern. Not sensitive, not in scope for bounties. |
+| Exposed WordPress Login (/wp-login.php) without protection | **Informational** | WordPress login exposure is auto-rejected as informational on bug bounty platforms — not exploitable without credentials. Worth noting if combined with a credential exposure elsewhere, but not submittable standalone. |
+| Missing Content-Security-Policy | **FP** | Marketing blog. Triagers auto-reject missing header findings on blog/content pages — not actionable without a confirmed XSS chain. |
+| `_hcc` cookie missing HttpOnly/Secure | **FP** | `_hcc` is HubSpot's analytics cookie (third-party). Classic FP pattern — analytics cookies are intentionally accessible to JS for state management. |
 
-**Verdict: 0 actionable findings. All FPs on out-of-scope subdomain.**
+**Verdict: 0 actionable findings. All dismissed on individual evidence merits (informational-level WordPress login, marketing-page header FP, third-party analytics cookie). Scope is not the reason for dismissal — `blog.kredivo.com` is in scope.**
 
 ### Cal.com v1 — `scan-results/cal-com/secbot-2026-03-22T11-36-33-679Z.json`
 
