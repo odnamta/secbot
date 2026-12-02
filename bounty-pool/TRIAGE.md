@@ -1,4 +1,4 @@
-# Bounty Pool Triage — Updated 2026-06-13 (Session 8)
+# Bounty Pool Triage — Updated 2026-12-02 (Session 9)
 
 ## Submission Priority
 
@@ -29,6 +29,71 @@ Moved to `bounty-pool/archived/`:
 |---|--------|---------|----------|-------|
 | A1 | finance.atmando.app | No rate limiting on /login and /graphql | HIGH | Brute-force risk on finance app. Add Cloudflare rate limiting + app-level throttle. |
 | A2 | finance.atmando.app | Missing HSTS header | MEDIUM | Middleware has HSTS configured but it's not appearing in response. Docker rebuild or middleware bug. |
+
+---
+
+## Session 9 Analysis — Previously Unreviewed Scans (Triaged 2026-12-02)
+
+Five scan files had not been covered in prior triage sessions: **kredivo** (blog.kredivo.com, 2026-03-22), **cal-com v1** (cal.com, 2026-03-22), **openproject v1** (community.openproject.org, 2026-03-22), and the three **moneybird pending drafts** created by the previous Report Drafter.
+
+### Kredivo — `scan-results/kredivo/secbot-2026-03-22T12-37-39-601Z.json`
+
+**Target: `blog.kredivo.com`** — Note: `blog.kredivo.com` IS explicitly listed in `scopes/kredivo.txt` as in-scope. Findings dismissed on their individual merits below, not on scope.
+
+| Finding | Verdict | Reason |
+|---------|---------|--------|
+| Exposed WordPress Login (/wp-login.php) without protection | **Informational** | WordPress login exposure is auto-rejected as informational on bug bounty platforms — not exploitable without credentials. Worth noting if combined with a credential exposure elsewhere, but not submittable standalone. |
+| Missing Content-Security-Policy | **FP** | Marketing blog. Triagers auto-reject missing header findings on blog/content pages — not actionable without a confirmed XSS chain. |
+| `_hcc` cookie missing HttpOnly/Secure | **FP** | `_hcc` is HubSpot's analytics cookie (third-party). Classic FP pattern — analytics cookies are intentionally accessible to JS for state management. |
+
+**Verdict: 0 actionable findings. All dismissed on individual evidence merits (informational-level WordPress login, marketing-page header FP, third-party analytics cookie). Scope is not the reason for dismissal — `blog.kredivo.com` is in scope.**
+
+### Cal.com v1 — `scan-results/cal-com/secbot-2026-03-22T11-36-33-679Z.json`
+
+**Note:** This is the v1 scan from March 22. The calcom-v2 scan (March 26) was already triaged in Session 8. Both target the same app — this v1 analysis extends those conclusions.
+
+| Finding | Verdict | Reason |
+|---------|---------|--------|
+| Directory Traversal on /api/geolocation [critical/medium] | **FP** | Scanner itself warned "may be a false positive caused by misinterpreting a generic error." Next.js URL normalization + AWS WAF + Cloudflare blocks path traversal at the edge. `/api/geolocation` is a geocoding endpoint, not a file reader. |
+| XXE Injection on /api/geolocation [critical/medium] | **FP** | Geolocation endpoint accepts JSON, not XML. Scanner probed `Content-Type: application/xml` on a JSON endpoint — would return 400/415. Cal.com is open source: no XML parsing in `api/geolocation`. |
+| Exposed Admin Routes (/admin, /administrator, etc.) [high/low] | **FP** | Cal.com is open-source scheduling. `/admin` routes to user dashboard (cal.com/admin = user's own scheduling page, not an admin panel). Confidence is **low**. No sensitive admin functionality exposed. |
+| Sensitive Token in URL (/api/web_experiments/?token=) [high/medium] | **FP** | GrowthBook/feature-flag API key — public read-only experiment token loaded client-side. Not an auth token; not exploitable. |
+| Missing Rate Limiting on auth endpoints [medium/medium] | **FP** | GET probe on `/api/auth/session` and `/api/geolocation`. Same pattern as Session 8: rate limiting applies to POST auth submissions, not page-load GETs. |
+| OAuth State not enforced [medium/low] | **FP** | Wrong endpoint: `/api/auth/session` is NextAuth's session getter, not an OAuth authorization endpoint. |
+| Missing SRI for external scripts [medium/high] | **FP** | Standard SaaS pattern. Already noted in calcom-v2 Session 8. |
+| Auth cookie missing HttpOnly [low/high] | **FP** | Same as calcom-v2 Session 8: `__Secure-next-auth.callback-url` stores post-login redirect URL, not auth token. |
+
+**Verdict: 0 actionable findings. All FPs — consistent with calcom-v2 Session 8 analysis.**
+
+### OpenProject v1 — `scan-results/openproject/secbot-2026-03-22T12-38-03-985Z.json`
+
+| Finding | Verdict | Reason |
+|---------|---------|--------|
+| Missing Rate Limiting on auth endpoints [medium/medium] | **FP** | GET probe FP — same pattern documented in Sessions 8 for openproject-v2. |
+| Missing SRI for external scripts [medium/high] | **FP** | Standard SaaS pattern. |
+
+**Verdict: 0 actionable findings. All FPs — consistent with openproject-v2 Session 8 analysis.**
+
+### Moneybird Pending Drafts — Review
+
+Three reports were drafted and placed in `bounty-pool/pending/moneybird/`. Reviewed against raw scan data:
+
+| Draft | Verdict | Action |
+|-------|---------|--------|
+| `09dd5267-missing-content-security-policy-header.md` | **FP** | Raw scan shows `content-security-policy-report-only` IS set — Moneybird is deploying CSP progressively. Scanner flagged "missing CSP" but it exists in report-only mode. Draft is factually incorrect. → **Archived** |
+| `6d09cce8-dom-based-cross-site-scripting-(xss)-via-url-fragment.md` | **HOLD — needs manual verification** | Playwright detected `innerHTML-set` sink with the XSS marker at `www.moneybird.com/#<img src=x onerror=alert("secbot-xss-37")>`. Detection is Playwright-confirmed (not just heuristic). BUT: (1) confidence was `medium` not `high` as the draft states; (2) this is the marketing homepage `www.moneybird.com`, not the app `app.moneybird.com`; (3) need to verify the XSS actually fires in a real browser and that this URL is in Moneybird's HackerOne scope. → **Keep in HOLD, requires Dio manual browser test.** |
+| `8c0823c1-postmessage-handlers-missing-origin-validation.md` | **FP** | Handler snippet `function(i){(i=i||window.event).pageX...` is a mouse event shim (jQuery compat layer), not a data-processing handler. Moneybird homepage has Intercom/Freshdesk/analytics — these third-party postMessage handlers are by design. No data processing risk. → **Archived** |
+| Race condition on /features/bookkeeping/ [not drafted] | **Clear FP** | 10 concurrent GET requests to a static marketing page returning 200 is expected behavior. Not a TOCTOU vulnerability. Not in pending, nothing to do. |
+
+---
+
+## Session 9 Summary
+
+- **4 scan files newly triaged** (kredivo, cal-com v1, openproject v1, moneybird pending review)
+- **0 new bounty reports drafted** — all new findings are FPs
+- **2 existing drafts archived** (moneybird CSP — CSP actually exists in report-only mode; moneybird postMessage — jQuery mouse event shim, not a real handler)
+- **1 existing draft kept on HOLD** (moneybird DOM XSS — needs Dio's manual browser verification)
+- **Bounty readiness: Still LOW.** Same root cause: unauthenticated scans on hardened targets yield only passive findings.
 
 ---
 
