@@ -13,10 +13,10 @@
 # Note: Confirm automated testing rules on the program page before running SecBot.
 
 In Scope
-*.dana.id
 app.dana.id
 api.dana.id
 web.dana.id
+*.dana.id
 
 Out of Scope
 # Third-party services / CDN
