@@ -1,0 +1,26 @@
+# Program: KOMOJU (Degica Co., Ltd.)
+# Platform: YesWeHack (yeswehack.com/programs/komoju-public-bug-bounty-program)
+# Bounty: $50 (Low) | ~$300-500 (Medium est.) | $3,000 (High) | up to $7,000 (Critical — MultiPay)
+# Company: Degica Co., Ltd. — payment gateway for Japan/Asia-Pacific markets
+# Size: ~50-200 employees
+# Program age: Private 2022 → VDP 2023 → Public bug bounty 2025 (< 2 years old, less picked over)
+# Last program update: 2026-06-30
+# Notes: Staging environment in scope (database reset weekly).
+#   Provides merchant test credentials. MultiPay target has the highest critical payout.
+#   Runs YesWeHack. SecBot strengths (SSRF, CORS, XSS, SQLi) are well-suited to payment gateways.
+#   Quote from KOMOJU: "Bug Bounty helps us meet regulatory requirements ahead of time"
+# Tech stack: Ruby on Rails (Japanese fintech), REST APIs, payment flow logic
+# SecBot sweet spots: IDOR (payment IDs), CORS, SSRF, broken access control, JWT
+
+In Scope
+# Staging environment — primary testing target
+staging.komoju.com
+multipay-staging.komoju.com
+docs.komoju.com
+
+Out of Scope
+# Production environment (use staging only)
+komoju.com (production)
+# Third-party integrations not listed
+# Social engineering
+# Rate limiting / brute force on login (requires prior approval)

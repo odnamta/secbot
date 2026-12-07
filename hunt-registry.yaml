@@ -1,7 +1,10 @@
-# SecBot Hunt Registry — Diagnostic Run #1
+# SecBot Hunt Registry
 # Created: 2026-03-22
-# Purpose: First real bounty hunt — 5 carefully selected targets
+# Last updated: 2026-12-07 (Bounty Scout — added Superbank, KOMOJU, DANA)
 # Strategy: low competition + web app depth + SecBot strengths
+# Priority: Indonesian/SEA targets first (home advantage, lower competition)
+
+# ── EXISTING TARGETS ────────────────────────────────────────────────────────
 
 - name: kredivo
   platform: other
@@ -9,6 +12,8 @@
   profile: stealth
   schedule: weekly
   enabled: true
+  # Indonesian fintech BNPL — RedStorm platform, IDR rewards (~$190 critical)
+  # Note: bounty ceiling is low; keep for learning data and IDR value
 
 - name: anytask
   platform: bugcrowd
@@ -16,6 +21,8 @@
   profile: stealth
   schedule: weekly
   enabled: true
+  # Freelancer marketplace — $250-$5,000 — staging domain in scope
+  # Note: program status unconfirmed as of 2026-12-07; verify before scanning
 
 - name: moneybird
   platform: hackerone
@@ -23,6 +30,7 @@
   profile: stealth
   schedule: weekly
   enabled: true
+  # Dutch accounting SaaS (Rails) — HackerOne — $100-$3,000 est.
 
 - name: openproject
   platform: other
@@ -30,6 +38,8 @@
   profile: stealth
   schedule: weekly
   enabled: true
+  # Open-source PM (Rails+Angular) — YesWeHack — EUR 100-5,000
+  # Note: CVE-2026-134431 SQLi advisory suggests active vuln surface
 
 - name: calcom
   platform: hackerone
@@ -37,3 +47,39 @@
   profile: stealth
   schedule: weekly
   enabled: true
+  # Open-source scheduling (Next.js) — HackerOne — $100-$3,000 est.
+
+# ── NEW TARGETS (added 2026-12-07) ──────────────────────────────────────────
+
+- name: superbank
+  platform: yeswehack
+  scope_file: scopes/superbank.txt
+  profile: stealth
+  schedule: weekly
+  enabled: true
+  # Indonesian digital bank (Grab/OVO backed) — YesWeHack
+  # Bounty: $150 (L) / $400 (M) / $1,000 (H) / $2,000 (C)
+  # Program updated 2026-09-14 — fresh, less picked over
+  # IMPORTANT: check automated-scanner rules before first run
+
+- name: komoju
+  platform: yeswehack
+  scope_file: scopes/komoju.txt
+  profile: stealth
+  schedule: weekly
+  enabled: true
+  # Japanese payment gateway (Asia-Pacific) — YesWeHack
+  # Bounty: $50 (L) / est. $300-500 (M) / $3,000 (H) / $7,000 (C — MultiPay)
+  # Public since early 2025 — staging environment in scope, DB reset weekly
+  # Likely Rails — IDOR, CORS, SSRF sweet spots for payment flows
+
+- name: dana
+  platform: yeswehack
+  scope_file: scopes/dana.txt
+  profile: stealth
+  schedule: weekly
+  enabled: true
+  # Indonesian e-wallet (unicorn) — YesWeHack
+  # Bounty: CVSS-based + business impact (amounts vary per report)
+  # Public program, 30,000+ global researchers — higher competition than Superbank
+  # IMPORTANT: confirm automated testing rules on YesWeHack before first run
