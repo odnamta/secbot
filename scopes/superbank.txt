@@ -1,0 +1,23 @@
+# Program: Superbank
+# Platform: YesWeHack (yeswehack.com/programs/superbank-public-bug-bounty-program)
+# Bounty: $150 (Low) | $400 (Medium) | $1,000 (High) | $2,000 (Critical)
+# Avg reward: ~$831
+# Company: PT Super Bank Indonesia — digital bank backed by Grab/OVO
+# Size: ~100-300 employees (new digital bank, launched 2023)
+# Last program update: 2026-09-14
+# Notes: Indonesian digital bank, requires self-registration via app using YesWeHack email alias.
+#   Former/current employees of Superbank, Grab, OVO, GxS, GxB, or contractors are NOT eligible.
+#   Register test account with: https://app.yeswehack.com/settings/email-aliases
+# Automated tools: Check program rules — YesWeHack Indonesian programs often restrict mass scanning.
+# Tech stack: Likely Node.js / React (fintech), mobile backend APIs
+
+In Scope
+app.superbank.id
+*.superbank.id
+api.superbank.id
+
+Out of Scope
+# Employees and contractors of Superbank, Grab, OVO, GxS, GxB
+# Social engineering / phishing attacks
+# Physical attacks
+# Denial of Service

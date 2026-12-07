@@ -1,0 +1,25 @@
+# Program: DANA Indonesia
+# Platform: YesWeHack (yeswehack.com/programs/dana-bug-bounty-program)
+# Bounty: CVSS-based + business impact weighting (amounts set per report)
+# Company: PT Espay Debit Indonesia Koe (DANA) — Indonesian digital wallet
+# Size: ~500-1000 employees (unicorn-class fintech)
+# Program age: Private YesWeHack → Public (2021/2022); program is established but scope may have gaps
+# Notes: Moved from private to public program, invites 30,000+ global security researchers.
+#   DANA processes digital payments for millions of Indonesians (Alipay partnership).
+#   Rewards based on CVSS score AND actual business impact — real IDOR/auth bugs pay well.
+#   Full web + mobile scope. Very relevant for SecBot IDOR, XSS, CORS, JWT, auth bypass checks.
+# Tech stack: Java/Spring Boot backend likely, Android/iOS frontends, REST + GraphQL APIs
+# Warning: Large company (may have more hunters than smaller targets). Program is well-established.
+# Note: Confirm automated testing rules on the program page before running SecBot.
+
+In Scope
+*.dana.id
+app.dana.id
+api.dana.id
+web.dana.id
+
+Out of Scope
+# Third-party services / CDN
+# Social engineering / phishing
+# Vulnerabilities requiring physical access to device
+# Out-of-date or deprecated endpoints (confirm with DANA security team)
