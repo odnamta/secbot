@@ -12,10 +12,11 @@
 In Scope
 mattermost.com
 api.mattermost.com
-*.mattermost.com (subdomain scope — verify on Bugcrowd program page)
+# *.mattermost.com wildcard — verify full subdomain scope on Bugcrowd program page before enabling
+*.mattermost.com
 
 Out of Scope
-- about.mattermost.com (marketing)
-- docs.mattermost.com (documentation)
+- about.mattermost.com
+- docs.mattermost.com
 - Social engineering
 - DoS/resource exhaustion attacks

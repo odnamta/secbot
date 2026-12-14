@@ -39,7 +39,8 @@
   scope_file: scopes/calcom.txt
   profile: stealth
   schedule: weekly
-  enabled: false   # disabled until scope/program URL verified
+  # disabled until Bugcrowd program URL and QA scope verified
+  enabled: false
 
 # ── New targets added 2026-12-14 ─────────────────────────────────────────────
 
@@ -53,13 +54,14 @@
   enabled: true
 
 # Infomaniak — Swiss cloud/hosting, €100–€7k, kDrive + kChat + Node.js
-# REQUIRED: Use User-Agent "Infomaniak-YWH-Bugbounty" and yeswehack.ninja accounts
+# REQUIRED: User-Agent "Infomaniak-YWH-Bugbounty" — not yet wired into scanner
+# disabled until custom-header support is added to the hunt pipeline
 - name: infomaniak
   platform: yeswehack
   scope_file: scopes/infomaniak.txt
   profile: stealth
   schedule: weekly
-  enabled: true
+  enabled: false
 
 # Mattermost — open-source team chat, Bugcrowd, $300–$5k, Go/React
 # Note: Validate all findings manually before submitting — raw scanner output disqualifies
