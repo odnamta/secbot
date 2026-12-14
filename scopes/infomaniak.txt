@@ -1,0 +1,25 @@
+# Program: Infomaniak
+# Platform: YesWeHack (yeswehack.com/programs/infomaniak-bug-bounty-program)
+# Bounty: Low €100 | High/Critical: higher tiers (see program page)
+# Company: Swiss independent cloud/hosting (~700 employees, EU-focused)
+# Tech: PHP, Node.js (kDrive/kChat); multiple SaaS products
+# Notes: REQUIRED — set User-Agent header to exactly: Infomaniak-YWH-Bugbounty
+#   Must use designated yeswehack.ninja alias domain for new test accounts.
+#   Do NOT intensively test kChat support channel.
+#   50% bonus for first valid report on Node.js hosting scope (new, Dec 2026).
+#   Business logic errors NOT in scope.
+#   Infomaniak may block accounts/IPs that violate rules.
+
+In Scope
+kdrive.infomaniak.com
+kchat.infomaniak.com
+manager.infomaniak.com
+news.infomaniak.com
+events.infomaniak.com
+nodejs.infomaniak.com
+
+Out of Scope
+- OnlyOffice public links (open access, no auth required)
+- Identifier-based access endpoints
+- Third-party components not controlled by Infomaniak
+- Marketing/static pages on infomaniak.com

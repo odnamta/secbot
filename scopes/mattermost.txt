@@ -1,0 +1,22 @@
+# Program: Mattermost
+# Platform: Bugcrowd (bugcrowd.com/engagements/mattermost-mbb-public)
+# Bounty: Estimated $300–$5,000 (Bugcrowd standard tiers)
+# Company: Open-source team messaging SaaS, ~300 employees
+# Tech: Go backend, React/TypeScript frontend (Next.js), REST + WebSocket API
+# Notes: Moved from HackerOne to Bugcrowd (Nov 2024). Public program.
+#   Automated scanner reports must be MANUALLY VALIDATED before submission —
+#   do not submit raw scanner output or it leads to disqualification.
+#   Strong fit: JWT, broken access control, CORS, IDOR, rate-limit, WebSocket.
+#   Test against mattermost.com and your own self-hosted instance.
+
+In Scope
+mattermost.com
+api.mattermost.com
+# *.mattermost.com wildcard — verify full subdomain scope on Bugcrowd program page before enabling
+*.mattermost.com
+
+Out of Scope
+- about.mattermost.com
+- docs.mattermost.com
+- Social engineering
+- DoS/resource exhaustion attacks

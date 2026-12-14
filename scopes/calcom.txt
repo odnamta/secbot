@@ -1,11 +1,19 @@
 # Program: Cal.com
-# Platform: HackerOne
-# Bounty: $100 - $3,000 (estimated)
-# Notes: Open-source scheduling (Next.js/TypeScript), code on GitHub, small startup
+# Platform: Bugcrowd (moved from HackerOne, ~2024)
+# Bounty: Estimated $100 - $3,000 (verify on Bugcrowd program page)
+# Company: Open-source scheduling SaaS (Next.js/TypeScript), went closed-source Apr 2026
+# Notes: SCOPE CHANGED — test against QA environment only, NOT production.
+#   Cal.com closed its core repo in April 2026 citing AI-powered vuln hunting.
+#   Reports: bugcrowd.com/calcom (verify URL on cal.com/security)
+#   Recent CVE (Jan 2026): access control flaws in Cloud fixed in v6.0.8.
+#   Cal.com reserves the right to designate any reported vuln as out of scope.
+# ⚠ REVIEW REQUIRED: Confirm current Bugcrowd program URL and active scope.
 
 In Scope
-app.cal.com
-*.companyhub.com
+app.cal.qa
+api.cal.qa
 
 Out of Scope
-- cal.com (marketing site only, not the app)
+- app.cal.com (production — do NOT test)
+- cal.com (marketing site)
+- *.companyhub.com (verify if still active on program page)
