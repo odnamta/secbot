@@ -1,0 +1,23 @@
+# Program: Zivver
+# Platform: YesWeHack (yeswehack.com/programs/zivver-bug-bounty-program)
+# Bounty: Low $500 | Med $1,500 | High $3,000 | Critical $10,000
+# Company: Dutch secure-email / file-transfer SaaS, ~200 employees
+# Tech: Node.js / React SPA, REST API
+# Notes: Small-medium company, pays well for web vulns. Duplicate reports
+#   receive reduced payouts by fixed percentages. Business logic NOT explicitly
+#   excluded (unlike some programs). Verify no-scanner clause on program page
+#   before running — results page as of Dec 2026 did not show explicit ban.
+
+In Scope
+app.zivver.com
+sign.zivver.com
+owa-v6.zivver.com
+collector.zivver.com
+downloads.zivver.com
+img.zivver.com
+
+Out of Scope
+- survey.zivver.com (third-party platform)
+- hubspot.com
+- chargebee.com
+- Any Zivver domain not explicitly listed above

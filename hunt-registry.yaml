@@ -1,7 +1,9 @@
-# SecBot Hunt Registry — Diagnostic Run #1
-# Created: 2026-03-22
-# Purpose: First real bounty hunt — 5 carefully selected targets
-# Strategy: low competition + web app depth + SecBot strengths
+# SecBot Hunt Registry
+# Created: 2026-03-22  |  Last updated: 2026-12-14 (Bounty Scout run)
+# Purpose: Ongoing bounty hunt — web app depth + SecBot strengths
+# Strategy: low competition + stealth profile + verified paying programs
+
+# ── Original targets ──────────────────────────────────────────────────────────
 
 - name: kredivo
   platform: other
@@ -31,9 +33,39 @@
   schedule: weekly
   enabled: true
 
+# ⚠ SCOPE CHANGE: Cal.com moved to Bugcrowd; test QA env only (see scope file)
 - name: calcom
-  platform: hackerone
+  platform: bugcrowd
   scope_file: scopes/calcom.txt
+  profile: stealth
+  schedule: weekly
+  enabled: false   # disabled until scope/program URL verified
+
+# ── New targets added 2026-12-14 ─────────────────────────────────────────────
+
+# Zivver — Dutch secure-email SaaS, $500–$10k, Node.js/React
+# Good fit: auth bypass, CORS, XSS, IDOR on document sharing flows
+- name: zivver
+  platform: yeswehack
+  scope_file: scopes/zivver.txt
+  profile: stealth
+  schedule: weekly
+  enabled: true
+
+# Infomaniak — Swiss cloud/hosting, €100–€7k, kDrive + kChat + Node.js
+# REQUIRED: Use User-Agent "Infomaniak-YWH-Bugbounty" and yeswehack.ninja accounts
+- name: infomaniak
+  platform: yeswehack
+  scope_file: scopes/infomaniak.txt
+  profile: stealth
+  schedule: weekly
+  enabled: true
+
+# Mattermost — open-source team chat, Bugcrowd, $300–$5k, Go/React
+# Note: Validate all findings manually before submitting — raw scanner output disqualifies
+- name: mattermost
+  platform: bugcrowd
+  scope_file: scopes/mattermost.txt
   profile: stealth
   schedule: weekly
   enabled: true
