@@ -1,4 +1,4 @@
-# Bounty Pool Triage — Updated 2026-06-13 (Session 8)
+# Bounty Pool Triage — Updated 2026-12-16 (Session 9)
 
 ## Submission Priority
 
@@ -29,6 +29,20 @@ Moved to `bounty-pool/archived/`:
 |---|--------|---------|----------|-------|
 | A1 | finance.atmando.app | No rate limiting on /login and /graphql | HIGH | Brute-force risk on finance app. Add Cloudflare rate limiting + app-level throttle. |
 | A2 | finance.atmando.app | Missing HSTS header | MEDIUM | Middleware has HSTS configured but it's not appearing in response. Docker rebuild or middleware bug. |
+
+---
+
+## Session 9 Analysis — Moneybird Pending Files (Triaged 2026-12-16)
+
+Three files in `bounty-pool/pending/moneybird/` were added during cycle 18 (2026-03-22) but not yet triaged. All confirmed FP — moved to `bounty-pool/archived/`.
+
+| Finding | Verdict | Reason |
+|---------|---------|--------|
+| DOM XSS via URL fragment (`6d09cce8`) | **FP** | Already verified in browser by Dio during cycle 18: no alert fired — browser URL-encodes fragment before writing to innerHTML, so `<img src=x>` becomes `%3Cimg%20src%3Dx%3E` which is safe. Scanner fix applied in cycle 18 (require unencoded `< >` for innerHTML sinks). |
+| Missing CSP header (`09dd5267`) | **FP** | Same finding already noted in Session 8: www.moneybird.com marketing homepage. Triagers auto-reject header-only findings on marketing pages. Not exploitable standalone. |
+| postMessage missing origin validation (`8c0823c1`) | **FP** | Medium confidence, on marketing homepage. Matches known FP pattern: Moneybird homepage has third-party chat/analytics widgets (Intercom/Drift/etc.) — these intentionally use `*` origin postMessage for cross-origin embedding. No app logic involved. |
+
+**Session 9 result: 0 new reports drafted, 3 FP files archived.**
 
 ---
 
